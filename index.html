@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>Pulse &amp; Pressure | D128 STEAM Showcase</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#071827;--panel:#102438;--panel2:#142d43;--line:#294256;--muted:#9db3c5;--text:#eff7fc;--cyan:#65d8e7;--red:#ff6974;--blue:#65a7ff;--green:#69d9ae;--amber:#ffc46b;--beat:.83s;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17445b66,transparent 34rem),radial-gradient(ellipse at 90% 18%,#294b8060,transparent 30rem),var(--bg);color:var(--text)}
+button,input{font:inherit}.shell{width:min(1400px,calc(100% - 32px));margin:auto;padding:26px 0 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#19445b;border:1px solid #65d8e755;color:var(--cyan);font-size:24px}.eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:800}h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em;margin:3px 0 0}.topnote{text-align:right;color:var(--muted);font-size:11px;line-height:1.5}
+.panel{background:linear-gradient(155deg,#142d43f5,#0c2031f5);border:1px solid #294256;border-radius:19px;box-shadow:0 17px 45px #0003}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-bottom:16px}.intro{padding:22px 25px}.intro h2{font-size:25px;margin:8px 0}.intro p{color:#b6c8d6;line-height:1.6;font-size:13px;margin:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:17px}.stat small{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:800}.stat strong{display:block;font-size:27px;margin-top:6px;font-variant-numeric:tabular-nums}.stat span{color:#839caf;font-size:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.section{padding:19px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.head h2{font-size:17px;margin:0}.head p{color:var(--muted);font-size:11px;margin:4px 0 0;line-height:1.4}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0 12px}.field label{display:block;color:#bed0dc;font-size:10px;font-weight:800;margin-bottom:6px}.field input{width:100%;min-width:0;padding:12px 9px;background:#091c2c;border:1px solid #355269;border-radius:10px;color:var(--text);font-size:19px;font-weight:800}.field input:focus{outline:2px solid #65d8e7;outline-offset:1px}.actions{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid transparent;border-radius:10px;padding:10px 13px;font-size:11px;font-weight:850;cursor:pointer}.primary{background:linear-gradient(135deg,#7de8e9,#55c6d8);color:#06202a}.secondary{background:#1b3a51;color:#d8e8f1;border-color:#456278}.quiet{background:transparent;color:#b7cbd8;border-color:#456278}.btn:focus-visible{outline:3px solid #65d8e780;outline-offset:2px}.message{min-height:17px;color:#ffb6a4;font-size:11px;margin-top:8px}
+.category{margin-top:10px;padding:13px 14px;background:#091c2b;border:1px solid #355269;border-radius:12px}.catrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.catname{font-size:14px;font-weight:850}.pill{border-radius:30px;padding:5px 8px;background:#69d9ae22;color:var(--green);font-size:9px;text-transform:uppercase;letter-spacing:.08em;font-weight:900}.catdetail{font-size:10px;color:#9eb3c2;line-height:1.55;margin-top:6px}.safety{font-size:9px;color:#829caf;line-height:1.55;margin:10px 1px 0}
+.bodypanel{min-height:500px;overflow:hidden}.live{display:flex;align-items:center;gap:6px;color:#a4bdcc;font-size:9px;white-space:nowrap}.dot{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #69d9aeaa}.figure{height:340px;display:flex;align-items:center;justify-content:center;position:relative}.figure:before{content:"";position:absolute;width:250px;height:250px;border-radius:50%;background:#398ead18;filter:blur(25px)}svg{height:335px;width:min(100%,315px);position:relative;overflow:visible}.skin{fill:#1b3b54;stroke:#4e7188;stroke-width:1.4}.track{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;opacity:.45}.aTrack{stroke:#8b384b}.vTrack{stroke:#285c9b}.flow{fill:none;stroke-width:4.7;stroke-linecap:round;stroke-dasharray:7 12;animation:flow var(--beat) linear infinite}.aFlow{stroke:#ff6974}.vFlow{stroke:#65a7ff;animation-direction:reverse}.heart{transform-box:fill-box;transform-origin:center;animation:beat var(--beat) ease-in-out infinite}.heartpath{fill:#ff6672;stroke:#ffc0c4;stroke-width:1.2;filter:drop-shadow(0 0 8px #ff5e6c88)}.vlabel{fill:#adc4d2;font-size:8px;letter-spacing:.08em;font-weight:800}.hlabel{fill:#ffb4b9;font-size:8px;font-weight:800;letter-spacing:.1em}
+@keyframes flow{to{stroke-dashoffset:-76}}@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}23%{transform:scale(1)}34%{transform:scale(1.06)}48%{transform:scale(1)}}.paused .flow,.paused .heart{animation-play-state:paused!important}
+.controls{display:flex;align-items:center;gap:10px;background:#091c2b;border:1px solid #294256;border-radius:11px;padding:9px}.controls label{font-size:9px;font-weight:850;color:#b7cbd8;white-space:nowrap}.controls input{flex:1;min-width:80px;accent-color:var(--cyan)}.bpm{font-size:11px;color:var(--cyan);font-weight:900;min-width:45px}.toggle{border:1px solid #355269;background:#18374e;color:#d7e8f1;border-radius:8px;padding:7px 9px;font-size:9px;font-weight:800}.legend{display:flex;justify-content:center;gap:18px;color:#9eb3c2;font-size:9px;margin-top:10px}.legend i{display:inline-block;width:16px;height:4px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.charts{margin-top:17px}.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chartpanel{padding:18px}.chartwrap{height:205px;position:relative}.caption{display:flex;justify-content:space-between;gap:8px;color:#91aabc;font-size:9px;margin-top:7px}.rangepanel{margin-top:17px}.ranges{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.range{padding:12px;border:1px solid #294256;border-radius:12px;background:#112a40}.range b{display:block;font-size:10px;margin-bottom:6px}.range strong{font-size:12px}.range small{display:block;color:#9aafbf;font-size:9px;line-height:1.45;margin-top:5px}.low strong{color:var(--blue)}.normal strong{color:var(--green)}.elevated strong,.stage1 strong{color:var(--amber)}.stage2 strong{color:var(--red)}
+.history{margin-top:17px;padding:18px}.historytop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:10px;min-width:520px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #294256}th{color:#9db3c5;text-transform:uppercase;letter-spacing:.07em;font-size:9px}td{color:#deebf3}.tag{font-size:9px;font-weight:800;border-radius:20px;padding:4px 7px;white-space:nowrap}.empty{text-align:center;color:#8da5b6;padding:20px}
+.footer{color:#8299aa;font-size:9px;line-height:1.6;margin:17px 3px 0}.footer a{color:#76dbe7}
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.bodypanel{min-height:auto}.ranges{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.shell{width:calc(100% - 20px);padding-top:15px}.topnote{display:none}.formgrid{grid-template-columns:1fr}.chartgrid{grid-template-columns:1fr}.ranges{grid-template-columns:repeat(2,1fr)}.section,.chartpanel,.history{padding:14px}.figure{height:320px}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <div class="brand"><div class="logo" aria-hidden="true">♡</div><div><div class="eyebrow">D128 STEAM Showcase</div><h1>Pulse &amp; Pressure</h1></div></div>
+ <div class="topnote">INTERACTIVE CARDIOVASCULAR LAB<br>Explore the numbers. See the circulation.</div>
+</header>
+<section class="hero">
+ <div class="panel intro"><div class="eyebrow">THE SCIENCE OF EVERY HEARTBEAT</div><h2>Blood pressure is a story told in two numbers.</h2><p>Record a blood-pressure reading, explore how systolic and diastolic pressure change over time, and follow a simplified map of blood circulation as the heart beats.</p></div>
+ <div class="stats"><div class="panel stat"><small>Latest reading</small><strong id="latest">— / —</strong><span>mm Hg · systolic / diastolic</span></div><div class="panel stat"><small>Readings logged</small><strong id="count">0</strong><span>This browser session</span></div></div>
+</section>
+<section class="grid">
+ <div class="panel section">
+  <div class="head"><div><h2>01 / Record a reading</h2><p>Enter values from a blood-pressure monitor. This page does not measure BP by itself.</p></div></div>
+  <form id="form" novalidate>
+   <div class="formgrid">
+    <div class="field"><label for="sys">SYSTOLIC · TOP NUMBER</label><input id="sys" type="number" min="50" max="260" step="1" placeholder="120" required></div>
+    <div class="field"><label for="dia">DIASTOLIC · BOTTOM NUMBER</label><input id="dia" type="number" min="30" max="160" step="1" placeholder="80" required></div>
+    <div class="field"><label for="pulse">PULSE RATE</label><input id="pulse" type="number" min="30" max="220" step="1" value="72" required></div>
+   </div>
+   <div class="actions"><button class="btn primary" type="submit">+ Log reading</button><button class="btn secondary" id="demo" type="button">Load sample data</button><button class="btn quiet" id="export" type="button">Export CSV</button></div>
+   <div class="message" id="message" role="status" aria-live="polite"></div>
+  </form>
+  <div class="category" aria-live="polite"><div class="catrow"><div class="catname" id="catname">Waiting for a reading</div><span class="pill" id="pill">No data</span></div><div class="catdetail" id="detail">Add a reading to compare it with educational reference ranges for ages 13 and up.</div></div>
+  <p class="safety">A single reading is not a diagnosis. Blood pressure changes throughout the day; healthcare professionals interpret repeated, properly taken readings along with a person's overall health.</p>
+ </div>
+ <div class="panel section bodypanel" id="bodypanel">
+  <div class="head"><div><h2>02 / Follow the pulse</h2><p>A simplified schematic of systemic circulation.</p></div><div class="live"><i class="dot"></i> ANIMATED</div></div>
+  <div class="figure">
+   <svg viewBox="0 0 320 520" role="img" aria-label="Schematic human figure with red arterial pathways, blue venous pathways, and a beating heart">
+    <g aria-hidden="true">
+     <ellipse class="skin" cx="160" cy="59" rx="33" ry="39"/>
+     <path class="skin" d="M145 94 L143 112 C124 114 108 122 99 139 L74 203 C70 213 75 224 85 227 C94 230 101 224 106 214 L128 169 L125 284 C124 300 133 309 145 309 L175 309 C187 309 196 300 195 284 L192 169 L214 214 C219 224 226 230 235 227 C245 224 250 213 246 203 L221 139 C212 122 196 114 177 112 L175 94 Z"/>
+     <path class="skin" d="M132 302 C127 330 124 365 120 405 L111 468 C109 480 117 487 129 487 C140 487 145 480 147 468 L160 378 L173 468 C175 480 180 487 191 487 C203 487 211 480 209 468 L200 405 C196 365 193 330 188 302 Z"/>
+     <path class="skin" d="M143 478 L110 479 C102 481 99 489 104 495 C111 502 135 502 148 497 L151 487 Z M177 478 L210 479 C218 481 221 489 216 495 C209 502 185 502 172 497 L169 487 Z"/>
+    </g>
+    <g aria-hidden="true">
+     <path class="track aTrack" d="M160 210 C160 178 160 149 160 124 C160 103 160 83 160 55 M160 131 C141 129 126 138 116 154 C104 173 92 194 76 207 L61 224 M160 131 C179 129 194 138 204 154 C216 173 228 194 244 207 L259 224 M160 210 C145 229 144 250 146 278 C147 315 138 352 129 390 L119 442 M160 210 C175 229 176 250 174 278 C173 315 182 352 191 390 L201 442"/>
+     <path class="flow aFlow" d="M160 210 C160 178 160 149 160 124 C160 103 160 83 160 55 M160 131 C141 129 126 138 116 154 C104 173 92 194 76 207 L61 224 M160 131 C179 129 194 138 204 154 C216 173 228 194 244 207 L259 224 M160 210 C145 229 144 250 146 278 C147 315 138 352 129 390 L119 442 M160 210 C175 229 176 250 174 278 C173 315 182 352 191 390 L201 442"/>
+     <path class="track vTrack" d="M151 207 C145 182 145 155 148 132 C149 111 150 91 150 71 M148 142 C130 143 119 154 108 171 L88 203 L70 219 M172 142 C190 143 201 154 212 171 L232 203 L250 219 M151 214 C137 239 135 263 137 290 C138 328 131 362 122 398 L113 446 M169 214 C183 239 185 263 183 290 C182 328 189 362 198 398 L207 446"/>
+     <path class="flow vFlow" d="M151 207 C145 182 145 155 148 132 C149 111 150 91 150 71 M148 142 C130 143 119 154 108 171 L88 203 L70 219 M172 142 C190 143 201 154 212 171 L232 203 L250 219 M151 214 C137 239 135 263 137 290 C138 328 131 362 122 398 L113 446 M169 214 C183 239 185 263 183 290 C182 328 189 362 198 398 L207 446"/>
+     <g class="heart"><path class="heartpath" d="M160 223 C145 210 131 201 136 188 C141 175 155 179 160 188 C165 179 179 175 184 188 C189 201 175 210 160 223Z"/></g>
+     <text class="hlabel" x="160" y="238" text-anchor="middle">HEART</text><text class="vlabel" x="160" y="28" text-anchor="middle">HEAD</text><text class="vlabel" x="44" y="248" text-anchor="middle">ARM</text><text class="vlabel" x="276" y="248" text-anchor="middle">ARM</text><text class="vlabel" x="100" y="457" text-anchor="middle">LEG</text><text class="vlabel" x="220" y="457" text-anchor="middle">LEG</text>
+    </g>
+   </svg>
+  </div>
+  <div class="controls"><label for="speed">PULSE SPEED</label><input id="speed" type="range" min="40" max="160" value="72"><span class="bpm" id="bpm">72 BPM</span><button class="toggle" id="pause" type="button" aria-pressed="false">Pause</button></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>Arteries · away from heart</span><span><i style="background:var(--blue)"></i>Veins · toward heart</span></div>
+ </div>
+</section>
+<section class="charts">
+ <div class="head"><div><h2>03 / Live pressure trends</h2><p>New entries update both charts immediately.</p></div></div>
+ <div class="chartgrid">
+  <div class="panel chartpanel"><div class="head"><div><h2>Systolic pressure</h2><p>Pressure as the heart pumps.</p></div></div><div class="chartwrap"><canvas id="sysChart" aria-label="Systolic blood pressure line chart"></canvas></div><div class="caption"><span>Reference guides: 120 / 130 / 140 mm Hg</span><span>mm Hg</span></div></div>
+  <div class="panel chartpanel"><div class="head"><div><h2>Diastolic pressure</h2><p>Pressure while the heart rests between beats.</p></div></div><div class="chartwrap"><canvas id="diaChart" aria-label="Diastolic blood pressure line chart"></canvas></div><div class="caption"><span>Reference guides: 60 / 80 / 90 mm Hg</span><span>mm Hg</span></div></div>
+ </div>
+</section>
+<section class="rangepanel">
+ <div class="head"><div><h2>Reference guide / What do the numbers mean?</h2><p>Educational categories for ages 13 and older.</p></div></div>
+ <div class="ranges">
+  <div class="range low"><b>LOW REFERENCE</b><strong>Below 90 / 60</strong><small>Systolic below 90 or diastolic below 60 mm Hg.</small></div>
+  <div class="range normal"><b>NORMAL</b><strong>Below 120 / 80</strong><small>Both systolic below 120 and diastolic below 80, and neither is low.</small></div>
+  <div class="range elevated"><b>ELEVATED</b><strong>120–129 / below 80</strong><small>Systolic 120–129 and diastolic below 80.</small></div>
+  <div class="range stage1"><b>STAGE 1</b><strong>130–139 or 80–89</strong><small>Systolic 130–139 or diastolic 80–89.</small></div>
+  <div class="range stage2"><b>STAGE 2</b><strong>140+ or 90+</strong><small>Systolic 140+ or diastolic 90+.</small></div>
+ </div>
+</section>
+<section class="panel history">
+ <div class="historytop"><div><h2>04 / Reading history</h2><p style="color:var(--muted);font-size:11px;margin:4px 0 0">Most recent entries appear first.</p></div><button class="btn quiet" id="clear" type="button">Clear session</button></div>
+ <div class="tablewrap"><table><thead><tr><th>Time logged</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th><th>Reference category</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">No readings yet. Add one above or load sample data.</td></tr></tbody></table></div>
+</section>
+<p class="footer"><b>Important:</b> Educational demonstration only — not a medical device or diagnostic tool. The hypertension categories shown apply to ages 13 and older. Children under 13 need pediatric interpretation using age, sex, and height. Low blood pressure is not always a problem; symptoms and personal history matter. The pulse slider changes the animation only; no sensor is connected. Do not enter names or identifying information. Entries stay in this page's memory and are cleared when refreshed. References: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" target="_blank" rel="noopener">American Heart Association — blood pressure categories</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low" target="_blank" rel="noopener">low blood pressure</a>.</p>
+</main>
+<script>
+"use strict";
+const readings=[];
+const el=id=>document.getElementById(id);
+function classify(s,d){
+ if(s>180||d>120)return{name:"Very high reading",pill:"Prompt attention",color:"#ff8c7b",detail:"This is above the severe-range reference threshold. For a real reading, tell a trusted adult and contact a healthcare professional promptly. If there are severe or concerning symptoms, seek emergency help."};
+ if(s>=140||d>=90)return{name:"Stage 2 hypertension range",pill:"High reference range",color:"#ff8c7b",detail:"Systolic is 140 or higher, or diastolic is 90 or higher. A single reading cannot diagnose hypertension."};
+ if(s>=130||d>=80)return{name:"Stage 1 hypertension range",pill:"High reference range",color:"#ffc46b",detail:"Systolic is 130–139, or diastolic is 80–89. A healthcare professional interprets patterns across repeated measurements."};
+ if(s>=120&&s<=129&&d<80)return{name:"Elevated range",pill:"Above reference",color:"#ffc46b",detail:"Systolic is 120–129 while diastolic remains below 80."};
+ if(s<90||d<60)return{name:"Low blood pressure range",pill:"Low reference range",color:"#80b7ff",detail:"Below 90 systolic or below 60 diastolic is commonly described as low. Low readings are not always harmful; symptoms and personal history matter."};
+ return{name:"Normal reference range",pill:"Within reference",color:"#69d9ae",detail:"Both values are below 120 systolic and below 80 diastolic, and neither is in the low reference range used here."};
+}
+function makeChart(id,label,color,thresholds,min,max){
+ const ctx=el(id).getContext("2d"),colors=["#65a7ff99","#ffc46bbb","#ff6974bb"];
+ const sets=[{label:label,data:[],borderColor:color,backgroundColor:color+"22",borderWidth:2.5,pointRadius:4,pointHoverRadius:6,pointBackgroundColor:color,pointBorderColor:"#0b1e2d",pointBorderWidth:2,tension:.3,fill:false}];
+ thresholds.forEach((v,i)=>sets.push({label:v+" reference",data:[],borderColor:colors[i],borderWidth:1,borderDash:[5,5],pointRadius:0,pointHitRadius:0}));
+ return new Chart(ctx,{type:"line",data:{labels:[],datasets:sets},options:{responsive:true,maintainAspectRatio:false,animation:{duration:300},interaction:{mode:"index",intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:"#071827",borderColor:"#456278",borderWidth:1,titleColor:"#eff7fc",bodyColor:"#c5d7e2"}},scales:{x:{grid:{color:"#b4d2e10c"},ticks:{color:"#8199ab",maxRotation:0,maxTicksLimit:6,font:{size:9}}},y:{min:min,max:max,grid:{color:"#b4d2e114"},ticks:{color:"#8199ab",font:{size:9}},title:{display:true,text:"mm Hg",color:"#8199ab",font:{size:9}}}}}});
+}
+const sc=makeChart("sysChart","Systolic","#ff777e",[120,130,140],60,200);
+const dc=makeChart("diaChart","Diastolic","#69b4ff",[60,80,90],30,130);
+function updateCharts(){
+ const labels=readings.map(r=>r.label);
+ sc.data.labels=labels;sc.data.datasets[0].data=readings.map(r=>r.s);sc.data.datasets.slice(1).forEach((set,i)=>set.data=labels.map(()=>[120,130,140][i]));
+ dc.data.labels=labels;dc.data.datasets[0].data=readings.map(r=>r.d);dc.data.datasets.slice(1).forEach((set,i)=>set.data=labels.map(()=>[60,80,90][i]));
+ sc.update();dc.update();
+}
+function renderHistory(){
+ const body=el("history");
+ if(!readings.length){body.innerHTML='<tr><td colspan="5" class="empty">No readings yet. Add one above or load sample data.</td></tr>';return;}
+ body.innerHTML=readings.slice().reverse().map(r=>{const c=classify(r.s,r.d);return "<tr><td>"+r.full+"</td><td>"+r.s+" mm Hg</td><td>"+r.d+" mm Hg</td><td>"+r.p+" BPM</td><td><span class=\"tag\" style=\"color:"+c.color+";background:"+c.color+"22\">"+c.name+"</span></td></tr>";}).join("");
+}
+function updateSummary(){
+ el("count").textContent=readings.length;
+ if(!readings.length){el("latest").textContent="— / —";el("catname").textContent="Waiting for a reading";el("pill").textContent="No data";el("pill").style.color="#9db3c5";el("pill").style.background="#9db3c522";el("detail").textContent="Add a reading to compare it with educational reference ranges for ages 13 and up.";renderHistory();return;}
+ const r=readings[readings.length-1],c=classify(r.s,r.d);el("latest").textContent=r.s+" / "+r.d;el("catname").textContent=c.name;el("pill").textContent=c.pill;el("pill").style.color=c.color;el("pill").style.background=c.color+"22";el("detail").textContent=c.detail;renderHistory();
+}
+function setPulse(value){
+ const bpm=Math.min(160,Math.max(40,Number(value)||72));
+ document.documentElement.style.setProperty("--beat",(60/bpm)+"s");el("speed").value=bpm;el("bpm").textContent=bpm+" BPM";
+}
+function addReading(s,d,p,date){
+ const t=date||new Date();readings.push({s:s,d:d,p:p,label:t.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),full:t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})});
+ if(readings.length>30)readings.shift();updateCharts();updateSummary();setPulse(p);
+}
+el("form").addEventListener("submit",event=>{
+ event.preventDefault();
+ const s=Number(el("sys").value),d=Number(el("dia").value),p=Number(el("pulse").value),m=el("message");
+ if(!Number.isInteger(s)||s<50||s>260||!Number.isInteger(d)||d<30||d>160||!Number.isInteger(p)||p<30||p>220){m.textContent="Enter whole numbers within the indicated ranges: systolic 50–260, diastolic 30–160, pulse 30–220.";return;}
+ if(s<=d){m.textContent="Check the values: systolic (top number) should be greater than diastolic (bottom number).";return;}
+ addReading(s,d,p,new Date());m.style.color="#83e2ba";m.textContent="Reading added to the live charts and session history.";el("sys").value="";el("dia").value="";el("sys").focus();
+});
+el("demo").addEventListener("click",()=>{
+ readings.length=0;const now=Date.now(),sample=[[116,74,68],[121,77,72],[125,79,76],[132,84,80],[124,78,73]];
+ sample.forEach((v,i)=>addReading(v[0],v[1],v[2],new Date(now-(sample.length-i-1)*60000)));
+ el("message").style.color="#83e2ba";el("message").textContent="Fictional sample data loaded for demonstration.";
+});
+el("clear").addEventListener("click",()=>{readings.length=0;updateCharts();updateSummary();el("message").style.color="#9db3c5";el("message").textContent="Session history cleared.";});
+el("export").addEventListener("click",()=>{
+ if(!readings.length){el("message").textContent="There are no readings to export yet.";return;}
+ const rows=[["Time logged","Systolic (mm Hg)","Diastolic (mm Hg)","Pulse (BPM)","Reference category"]];
+ readings.forEach(r=>rows.push([r.full,r.s,r.d,r.p,classify(r.s,r.d).name]));
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\n"),blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="pulse-and-pressure-readings.csv";a.click();URL.revokeObjectURL(url);el("message").style.color="#83e2ba";el("message").textContent="CSV exported to this device.";
+});
+el("speed").addEventListener("input",e=>setPulse(e.target.value));
+el("pause").addEventListener("click",()=>{const paused=el("bodypanel").classList.toggle("paused");el("pause").textContent=paused?"Resume":"Pause";el("pause").setAttribute("aria-pressed",String(paused));});
+updateCharts();updateSummary();setPulse(72);
+</script>
+</body>
+</html>
