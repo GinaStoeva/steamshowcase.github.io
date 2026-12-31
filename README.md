@@ -29,7 +29,7 @@ The interactive model uses a lumped resistance-compliance (Windkessel-style) rel
 C\frac{dP}{dt}=Q_{in}(t)-\frac{P(t)}{R}
 \]
 
-Here, (P) is normalized model pressure, (C) is model compliance, (R) is model peripheral resistance, and (Q_{in}(t)) is a repeating idealized inflow pulse.
+Here, P is normalized model pressure, C is arterial compliance, R is peripheral resistance, and Q_in(t) is the repeating simulated inflow pulse.
 
 - **Independent variables:** resistance and compliance multipliers.
 - **Dependent outputs:** normalized pressure waveform, peak normalized pressure, and model time constant (RC).
@@ -62,7 +62,6 @@ The interactive physiology model illustrates how resistance and compliance influ
 - Interactive resistance-compliance model with normalized pressure waveform.
 - Layered circulatory anatomy and educational arterial/venous return explanations.
 - Fictional multi-profile blood-pressure entries, repeated readings, and descriptive charts.
-- Signal-processing demonstration and reproducible RMSE benchmark.
 - CSV and PNG export for project-generated demonstration data.
 - Guided tour, methodology notes, measurement-quality checklist, and limitations.
 
@@ -76,7 +75,7 @@ Use fictional profiles for the showcase. Do not collect visitors' or classmates'
 
 ## STEAM alignment
 - **Science:** epidemiological evidence synthesis, cardiovascular physiology, explicit hypotheses, interpretation, and model limitations.
-- **Technology:** interactive data presentation, client-side analysis, charting, signal processing, and exports.
+- **Technology:** interactive data presentation, client-side analysis, charting, data presentation, and exports.
 - **Engineering:** computational model design, parameter testing, interface architecture, validation boundaries, and iterative development.
 - **Mathematics:** percentages, denominators, time constants, differential equations, and quantitative waveform outputs.
 
@@ -89,4 +88,4 @@ Present the project as a **biomedical research investigation supported by an int
 
 **Arterial compliance** describes how easily artery walls stretch as blood enters. More compliant arteries expand more for a given pressure change; less compliant (stiffer) arteries expand less, so the same added volume can cause a larger pressure change. Compliance is not the same as resistance: resistance concerns flow, while compliance concerns stretch and storage.
 
-The educational model uses the simplified relationship C × dP/dt = Q_in(t) − P/R. Here, C is compliance, P is model pressure, t is time, Q_in(t) is simulated incoming flow, and R is peripheral resistance. The equation says that pressure changes according to the balance between incoming flow and flow leaving the model. The R × C time constant describes the model's pressure-decay behavior between inflow pulses. All outputs use normalized arbitrary units and are not clinical measurements or predictions.
+The educational model uses the simplified relationship C × dP/dt = Q_in(t) − P/R. Here, C is compliance, P is model pressure, t is time, Q_in(t) is simulated incoming flow, and R is peripheral resistance. In plain language, the model's pressure changes according to the difference between blood entering the compartment and blood leaving it. Compliance determines how much pressure changes for that imbalance. The R × C time constant describes how quickly the model pressure decays between inflow pulses. All outputs use normalized arbitrary units and are not clinical measurements or predictions.
