@@ -51,3 +51,13 @@ For GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, 
 - American Heart Association, [Understanding Blood Pressure Readings](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
 - American Heart Association, [Low Blood Pressure](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low)
 - American Academy of Pediatrics, [Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents](https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and)
+
+
+## STEAM category alignment
+The project's strongest category fits are **Science, Technology, and Engineering**. These are supported by distinct evidence rather than category labels alone:
+
+- **Science:** cardiovascular physiology, a stated research question and hypothesis, derived measurements, population-health statistics, interpretation, and explicit model limitations.
+- **Technology:** an interactive JavaScript application, client-side data handling, chart-based analytics, signal-processing controls, and CSV/PNG exports.
+- **Engineering:** system architecture, iterative interface development, input validation, responsive design, and design constraints around privacy and scientific accuracy.
+
+For judging, demonstrate each discipline separately: explain one physiological concept and its evidence; perform one live interaction that transforms data; then explain one design constraint, test, or iteration that improved the system. The project is not a medical device and does not produce clinical measurements or diagnoses. Category fit does not guarantee placement; judging criteria and presentation quality determine results.

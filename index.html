@@ -245,6 +245,27 @@ a:hover{color:#b2e4e5}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #9adadd;outline-offset:3px}
 @media(max-width:850px){.shell{width:min(100% - 30px,720px)}.mission{grid-template-columns:1fr 1fr}.missionCard:nth-child(2){border-right:0}.missionCard:nth-child(-n+2){border-bottom:1px solid #1e3442}}
 @media(max-width:560px){.shell{width:calc(100% - 22px)}.mission{grid-template-columns:1fr}.missionCard{border-right:0;border-bottom:1px solid #1e3442}.missionAction{padding:10px 12px}.top{padding-bottom:12px}.topnote{display:none}.chartbox{height:150px}}
+
+/* Professional project-evidence layer */
+.categoryEvidence{margin-top:14px;padding:20px 21px;background:#0b1a26;border-color:#203746}
+.categoryEvidenceTop{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-bottom:14px;border-bottom:1px solid #1d3341}
+.categoryEvidenceTop h2{font-size:17px;letter-spacing:-.035em;margin:5px 0}
+.categoryEvidenceTop p{font-size:10px;line-height:1.6;color:#91a5b3;margin:0;max-width:700px}
+.evidenceStamp{font-size:8px;letter-spacing:.13em;font-weight:900;color:#8acbd0;border:1px solid #31515f;border-radius:5px;padding:6px 8px;white-space:nowrap}
+.categoryEvidenceGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:4px}
+.disciplineCard{padding:17px 17px 14px 0;min-width:0}
+.disciplineCard+.disciplineCard{padding-left:17px;border-left:1px solid #1d3341}
+.disciplineIndex{font-size:8px;letter-spacing:.14em;font-weight:900;color:#8acbd0}
+.disciplineCard h3{font-size:13px;letter-spacing:-.02em;margin:8px 0 6px;color:#e7eff4}
+.disciplineCard p{font-size:9px;line-height:1.7;color:#a2b4bf;margin:0;min-height:76px}
+.evidenceLine{border-top:1px solid #1d3341;margin-top:12px;padding-top:10px}
+.evidenceLine b{display:block;color:#cbd9e0;font-size:8px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.evidenceLine span{display:block;color:#849aa7;font-size:8px;line-height:1.65}
+.categoryEvidenceFooter{display:flex;gap:12px;align-items:flex-start;border-top:1px solid #1d3341;padding-top:12px;font-size:9px;line-height:1.6}
+.categoryEvidenceFooter b{color:#8acbd0;white-space:nowrap}
+.categoryEvidenceFooter span{color:#9aadb9}
+@media(max-width:760px){.categoryEvidenceGrid{grid-template-columns:1fr}.disciplineCard,.disciplineCard+.disciplineCard{padding:14px 0;border-left:0;border-bottom:1px solid #1d3341}.disciplineCard p{min-height:0}.categoryEvidenceFooter{display:block}.categoryEvidenceFooter b{display:block;margin-bottom:4px}}
+@media(max-width:480px){.categoryEvidence{padding:15px}.categoryEvidenceTop{display:block}.evidenceStamp{display:inline-block;margin-top:10px}}
 </style>
 </head>
 <body><main class="shell">
@@ -309,6 +330,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
  <div class="panel summaryMetric"><small>Mean pulse pressure</small><strong id="summaryPP">—</strong><span>systolic − diastolic · mm Hg</span></div>
 </section>
 <section class="panel history"><div class="historytop"><div class="head" style="margin:0"><div><h2>Multi-client reading log</h2><p>Anonymous records from this browser session only.</p></div></div><span class="live" id="recordCount">0 RECORDS</span><button class="downloadAll" type="button" id="exportCsv">Export session CSV ↓</button><button class="downloadAll" type="button" id="clearAll">Clear all profiles</button></div><div class="tablewrap"><table><thead><tr><th>Client</th><th>Time</th><th>Systolic</th><th>Diastolic</th><th>Pulse</th><th>Reference category</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">No readings yet. Create a client profile or load fictional sample data.</td></tr></tbody></table></div></section>
+
+<section class="panel categoryEvidence" aria-labelledby="categoryEvidenceTitle">
+ <div class="categoryEvidenceTop"><div><div class="methodKicker">PROJECT DESIGN · THREE DISCIPLINES</div><h2 id="categoryEvidenceTitle">One research question. Three complementary lenses.</h2><p>Pulse &amp; Pressure combines biomedical science, computational technology and engineering design in one testable learning system.</p></div><span class="evidenceStamp">DESIGN RATIONALE</span></div>
+ <div class="categoryEvidenceGrid">
+  <article class="disciplineCard"><div class="disciplineIndex">01 / SCIENCE</div><h3>Explain the physiology</h3><p>Connect systolic and diastolic pressure to cardiovascular function, interpret pulse pressure as a derived measurement, and distinguish established evidence from illustrative models.</p><div class="evidenceLine"><b>Evidence in this project</b><span>Research question · hypothesis · physiology model · sourced population statistics · limitations</span></div></article>
+  <article class="disciplineCard"><div class="disciplineIndex">02 / TECHNOLOGY</div><h3>Build an interactive instrument for learning</h3><p>Transform inputs into responsive visualizations, client-side calculations, signal-processing experiments and exportable datasets.</p><div class="evidenceLine"><b>Evidence in this project</b><span>Interactive interface · JavaScript logic · Chart.js analytics · CSV / PNG export · signal studio</span></div></article>
+  <article class="disciplineCard"><div class="disciplineIndex">03 / ENGINEERING</div><h3>Design, test and refine a system</h3><p>Organize a multi-part application, define constraints, separate simulation from measurement, and refine the experience around accuracy, privacy and usability.</p><div class="evidenceLine"><b>Evidence in this project</b><span>System architecture · iterative prototypes · input validation · responsive design · safety constraints</span></div></article>
+ </div>
+ <div class="categoryEvidenceFooter"><b>How the disciplines connect</b><span>Scientific concepts define what should be represented. Engineering structures the solution. Technology makes the model interactive, testable and understandable.</span></div>
+</section>
 <section class="methodgrid" aria-label="Research method and scientific context">
  <article class="panel methodCard"><div class="methodKicker">01 · THE SCIENCE</div><h2>What the measurements represent</h2>
   <div class="variable"><b>Systolic</b><span>Pressure in the arteries when the heart contracts.</span></div>
