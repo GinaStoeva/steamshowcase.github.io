@@ -3,10 +3,22 @@
 An interactive cardiovascular learning lab combining biology, physiology, mathematics, programming, epidemiology, and data visualization.
 
 ## Research question
-How do systolic pressure, diastolic pressure, pulse rate, and derived pulse pressure vary across fictional sample profiles—and how does the time between simulated pulse waves change with BPM?
+How do sampling frequency and added noise affect the fidelity of a synthetic pulse waveform, and under what tested conditions does a moving-average filter reduce or increase reconstruction error?
 
 ## Hypothesis
-A faster entered pulse rate shortens the interval between modeled beats (60 divided by BPM). Systolic and diastolic pressure remain distinct measurements, so they are tracked separately and compared with educational reference boundaries.
+Increasing the sampling frequency will generally provide a denser representation of the underlying synthetic waveform. Added noise is expected to increase error. A moving-average filter may reduce noise-related error, but an excessively wide window may blur waveform features and increase error. The direction and size of these effects are evaluated experimentally rather than assumed.
+
+## Computational experiment
+The Signal Fidelity Benchmark is a controlled, reproducible computational experiment:
+- **Independent variables:** sampling frequency (12, 30, and 60 Hz), added uniform-noise amplitude (5%, 15%, and 25%), and moving-average window (selected by the user).
+- **Dependent variable:** root-mean-square error (RMSE) between the known synthetic reference and the raw or filtered samples, evaluated at identical sample times.
+- **Controlled variables:** waveform equation, 2.5-second duration, sample-time convention, filtering algorithm, and trial count.
+- **Design:** 3 sampling frequencies × 3 noise levels × 5 deterministic trials = 45 runs per selected filter window.
+- **Analysis:** mean raw and filtered RMSE are calculated for each condition and across all 45 runs. Negative percentage error change means filtering reduced error; positive means it increased error.
+- **Reproducibility:** a fixed pseudo-random seed sequence regenerates the same benchmark output for the same settings.
+- **Scope:** this is a synthetic signal-processing study. It is not a clinical trial, does not use human participants or patient data, and does not validate a blood-pressure monitor or medical device.
+
+The project also includes an interactive signal studio where sampling rate, noise, and smoothing can be varied in real time. The benchmark makes the research question testable and provides numerical outcomes rather than relying only on visual impressions.
 
 ## Features
 - Create anonymous profiles with age, height, and weight shown as context only.
