@@ -288,6 +288,96 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .studyRefs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.studyRefs a{font-size:8px;color:#8fe1e9}
 .studyExplainGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.studyExplain{padding:12px;border:1px solid #29485d;border-radius:10px;background:#0b2234}.studyExplain h4{font-size:11px;margin:6px 0}.studyExplain p,.studyEquation p,.studyHow{font-size:9px;line-height:1.65;color:#b2c5d0}.studyExplain p{margin:6px 0}.analogy{padding:8px 9px;border-left:2px solid var(--cyan);background:#123247;color:#cce4eb;font-size:9px;margin-top:8px}.studyEquation{padding:12px;border:1px solid #36566b;border-radius:10px;background:#0a1d2d;margin:10px 0}.studyEquation>b{font-size:9px;color:#d8e8ef}.equation{font-family:Georgia,serif;text-align:center;color:#8fe4eb;font-size:clamp(18px,2.5vw,25px);padding:9px}.studyEquation p{margin:5px 0}.studyHow{padding:10px 12px;background:#17374766;border-left:2px solid var(--green);margin:10px 0 0}.studyHow b{color:#e4f2f6}@media(max-width:650px){.studyExplainGrid{grid-template-columns:1fr}}
 @media(max-width:850px){.studyGrid{grid-template-columns:1fr}.studyMethod{grid-template-columns:1fr 1fr}}@media(max-width:520px){.investigation{padding:13px}.studyStats,.modelControls,.studyMethod{grid-template-columns:1fr}.investigationHeader{display:block}}
+
+/* Refined visual system: quieter surfaces, clearer hierarchy, deliberate spacing. */
+:root{--bg:#081522;--panel:#0e2232;--line:#203b4e;--text:#edf4f7;--muted:#9aafbd;--cyan:#83d5dc;--red:#e9828d;--blue:#80b9ec;--green:#83c9aa;--amber:#dcb47a}
+body{background:radial-gradient(ellipse at 50% -20%,#173449 0%,transparent 48rem),#081522;letter-spacing:.005em}
+.shell{width:min(1440px,calc(100% - 48px));padding:28px 0 56px}
+.top{margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #20394a}
+.logo{width:42px;height:42px;border-radius:12px;background:#102b3d;border-color:#315365;box-shadow:none}
+.eyebrow,.methodKicker{letter-spacing:.16em;color:#8dd9df}
+h1{font-size:clamp(27px,3vw,35px);font-weight:690;letter-spacing:-.055em}
+.topnote{font-size:9px;letter-spacing:.12em;color:#8299a8}
+.panel{background:#0d2030;border:1px solid #20394a;border-radius:14px;box-shadow:0 12px 32px #0000001a}
+.hero{gap:12px}
+.anatomy{padding:18px;min-height:660px;background:linear-gradient(155deg,#10283a,#0b1b2a 78%)}
+.anatomy:before{background:radial-gradient(ellipse at 52% 43%,#3b9ac314,transparent 48%)}
+.record,.chartpanel,.wavepanel,.history,.globalSection,.benefits,.wellness,.methodCard{background:#0e2232}
+.record,.globalSection,.benefits,.wellness{padding:19px}
+.head h2,.charthead h2,.methodCard h2{font-size:14px;letter-spacing:-.015em}
+.head p,.charthead p{font-size:10px;line-height:1.6}
+.formgrid{gap:10px}
+.field label,.clientbar label{font-size:8px;letter-spacing:.11em;color:#9eb3c0}
+.field input,.field select,.clientbar select{background:#091a28;border:1px solid #294457;border-radius:8px}
+.field input:focus,.field select:focus,.quizQuestion select:focus{outline:2px solid #83d5dc;outline-offset:2px}
+.btn,.smallbtn,.download,.downloadAll{border-radius:7px;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.btn{padding:9px 13px;font-size:9px;letter-spacing:.015em}
+.primary{background:#a0dce0;color:#09202a;box-shadow:none}
+.primary:hover{background:#b5e8e9;transform:translateY(-1px)}
+.secondary{background:#173448;border-color:#345368;color:#e1edf2}
+.quiet{border-color:#314b5c;color:#a9bbc6}
+.smallbtn,.download,.downloadAll{background:#122d40;border-color:#2d4a5d;color:#c8dbe3}
+.smallbtn:hover,.download:hover,.downloadAll:hover,.secondary:hover{background:#1a3b50}
+.clientbar{background:#0d2030}
+.metrics{gap:9px}
+.metric,.summaryMetric,.globalMetric{background:#10283a;border:1px solid #203e50;border-radius:11px}
+.metric strong,.summaryMetric strong,.globalMetric strong{letter-spacing:-.045em;font-weight:650}
+.metric small,.summaryMetric small,.globalMetric small{letter-spacing:.12em;color:#91a8b7}
+.chartgrid,.globalViz,.methodgrid,.statsStrip{gap:11px}
+.chartpanel,.wavepanel{border:1px solid #20394a;border-radius:12px;background:#0c1e2d}
+.chartbox{height:185px}
+.waveCanvas{background:#091a28;border-color:#20394a}
+.history{border:1px solid #20394a}
+th{color:#91a8b7;letter-spacing:.12em}
+th,td{padding:11px 10px;border-bottom-color:#1e3647}
+.mission{padding:12px 0;margin-bottom:15px;background:transparent;border:0;box-shadow:none}
+.missionCard{padding:11px 13px;background:#0d2232;border:1px solid #20394a;border-left:2px solid #6ebfc9;border-radius:9px}
+.missionCard b{font-size:10px}
+.missionCard span{font-size:9px;line-height:1.55}
+.statsStrip{margin-top:12px}
+.summaryMetric{padding:14px}
+.methodCard{border:1px solid #20394a;border-radius:12px;padding:17px}
+.methodCard p,.methodCard li{font-size:10px;line-height:1.7}
+.variable{margin:10px 0}
+.variable b{font-size:9px}
+.variable span{font-size:9px;line-height:1.6}
+details.protocol{background:#0a1b29;border-color:#294456}
+details.protocol summary{padding:12px 13px;font-size:10px}
+.globalTop{margin-bottom:16px}
+.globalMetric{padding:16px}
+.globalMetric strong{font-size:clamp(24px,2.6vw,32px)}
+.globalMetric span{font-size:10px;line-height:1.6}
+.globalChartCard,.globalInsight{background:#0a1d2c;border:1px solid #20394a;border-radius:12px}
+.globalChartBox{height:190px}
+.awarenessRowHead{font-size:10px}
+.barTrack{height:7px;border:0;background:#1b3445}
+.barFill{background:#78c9d1}
+.sourceNote,.note{font-size:9px;line-height:1.7}
+.benefit{background:#10283a;border-color:#203e50;padding:15px}
+.benefit h3{font-size:11px}
+.benefit p{font-size:10px;line-height:1.65}
+.benefitIcon{background:#173747;color:#8bd5dc}
+.benefitFooter{background:#102c30;border-left-color:#83c9aa;font-size:10px;line-height:1.65}
+.wellnessIntro{font-size:10px;line-height:1.75}
+.quizQuestion{background:#0a1d2c;border-color:#243f52;padding:14px}
+.quizQuestion span{font-size:10px;line-height:1.5}
+.quizQuestion small{font-size:9px;line-height:1.55}
+.quizQuestion select{background:#081925;border-color:#294457}
+.guidanceResult{background:#10283a;border-color:#2b4a5d}
+.guidanceResult p,.guidanceResult li{font-size:10px;line-height:1.7}
+.ref{background:#10283a;border-color:#203e50;padding:13px}
+.ref b{letter-spacing:.11em;color:#9db2bf}
+.ref small{font-size:9px;line-height:1.6}
+a{color:#91dce2;text-decoration-color:#91dce255;text-underline-offset:3px}
+a:hover{color:#c3f2f2;text-decoration-color:currentColor}
+button:focus-visible,summary:focus-visible{outline:2px solid #9ae4e7;outline-offset:3px}
+.studyExplain{background:#0b1e2c;border-color:#244154}
+.studyEquation{background:#0a1b29;border-color:#244154}
+.analogy{background:#102b3a}
+@media(max-width:1020px){.shell{width:min(100% - 32px,1440px)}}
+@media(max-width:640px){.shell{width:calc(100% - 24px);padding-top:17px}.top{align-items:flex-start}.topnote{max-width:125px;font-size:8px}.panel{border-radius:12px}.record,.globalSection,.benefits,.wellness{padding:14px}.mission{padding:0;margin:10px 0 13px}.missionCard{padding:10px}.methodCard{padding:14px}.chartbox{height:170px}.figure{height:370px}.anatomy{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body><main class="shell">
