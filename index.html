@@ -171,6 +171,80 @@ button:hover:not(:disabled){filter:brightness(1.08)}
 @media(max-width:560px){.shell{width:calc(100% - 22px);padding:14px 0 32px}.top{align-items:flex-start}.topnote{font-size:7px}.logo{width:36px;height:36px}.formgrid{gap:7px}.chartgrid{gap:8px}.chartpanel{padding:11px}.chartbox{height:155px}.references{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Interface refinement — clearer hierarchy, quieter chrome, deliberate rhythm */
+:root{--bg:#07131d;--panel:#0c1b27;--line:#1e3442;--muted:#8da2af;--cyan:#83cbd0}
+body{background:linear-gradient(180deg,#091925 0,#07131d 460px);letter-spacing:.002em}
+.shell{width:min(1400px,calc(100% - 52px));padding-top:24px}
+.top{margin-bottom:18px;padding-bottom:15px}
+.brand{gap:13px}
+.logo{background:#102635;border-color:#294653;color:#91d1d4}
+.topnote{max-width:250px;line-height:1.8}
+.panel{background:#0c1b27;border-color:#1e3442;border-radius:12px;box-shadow:0 5px 18px #00000012}
+.hero{gap:12px}
+.anatomy{background:linear-gradient(155deg,#0e2230,#0a1925);border-color:#223b49}
+.anatomy:before{background:radial-gradient(ellipse at 50% 42%,#397f9810,transparent 54%)}
+.head{gap:16px}
+.head h2,.charthead h2,.methodCard h2{letter-spacing:-.025em}
+.head p{max-width:520px}
+.live{letter-spacing:.07em;text-transform:uppercase;font-size:8px}
+.right{gap:9px}
+.mission{gap:0;padding:0;overflow:hidden;border-radius:11px}
+.missionCard{border-left:0;border-right:1px solid #1e3442;background:transparent;padding:12px 15px}
+.missionCard:last-of-type{border-right:0}
+.missionCard b{margin:3px 0;font-size:10px}
+.missionAction{padding:9px 12px}
+.record,.chartpanel,.wavepanel,.history,.globalSection,.benefits,.wellness,.signalStudio,.bpExplorer{border-radius:11px}
+.record{padding:15px}
+.formgrid{gap:8px}
+.field label,.clientbar label{font-size:8px;letter-spacing:.11em;text-transform:uppercase}
+.field input,.field select,.clientbar select{border-radius:7px;background:#081722;border-color:#294251}
+.field input:focus,.field select:focus,.clientbar select:focus{border-color:#83cbd0;outline:1px solid #83cbd0}
+.btn,.smallbtn,.topics button,.download,.bpTabs button,.studioButtons button,.downloadAll{border-radius:7px;box-shadow:none}
+.btn{padding:9px 12px}
+.primary{background:#83cbd0}
+.secondary{background:#122b39;border-color:#2b4857}
+.quiet{border-color:#294352}
+.clientbar{border-radius:10px;background:#0c1b27;border-color:#1e3442}
+.status{padding:10px 12px;border-radius:9px}
+.metrics{gap:7px}
+.metric{background:#0a1924;border-color:#1d3341;border-radius:9px;padding:11px}
+.metric strong{font-size:20px}
+.chartgrid{gap:9px}
+.chartpanel{background:#0c1b27;border-color:#1e3442;padding:13px}
+.chartbox{height:165px}
+.trendbox{height:145px}
+.moreCharts{background:#0b1a26;border-color:#1e3442}
+.moreCharts>summary{padding:13px 14px}
+.moreCharts>summary:hover{background:#102431}
+.extraChartGrid{padding:0 9px 9px}
+.extraChartGrid .chartpanel{background:#091722}
+.waveCanvas,.studioScreen{background:#071722;border-color:#1d3543}
+.signalStudio,.bpExplorer{background:#0c1b27;border-color:#1e3442}
+.studioScreen,.studioControls,.bpVesselStage,.bpVesselInfo{border-color:#203b4b;border-radius:10px}
+.studioControls{background:#0a1925}
+.studioReadout{background:#0e2432;border-color:#203b4b}
+.bpTabs button{background:#0a1b27;border-color:#294553}
+.bpTabs button[aria-pressed=true]{background:#153542;border-color:#83cbd0;box-shadow:none}
+.bpVesselStage{background:radial-gradient(ellipse at 50% 50%,#153447,#081722 76%)}
+.bpVesselInfo{background:#0a1925}
+.globalMetric,.globalChartCard,.globalInsight,.benefit,.methodCard{border-radius:10px}
+.globalMetric{background:#0a1925;border:1px solid #1e3442}
+.globalMetric:after{display:none}
+.globalChartCard,.globalInsight,.methodCard{background:#0c1b27;border:1px solid #1e3442}
+.benefit{background:#0a1925;border-color:#1e3442}
+.references{gap:7px}
+.ref{background:#0a1925;border-color:#1e3442}
+.history{padding:14px}
+table{font-size:10px}
+th{padding-top:10px;padding-bottom:10px}
+td{padding-top:10px;padding-bottom:10px}
+.note,.sourceNote{max-width:1100px}
+a{color:#8bd1d5;text-underline-offset:3px}
+a:hover{color:#b2e4e5}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #9adadd;outline-offset:3px}
+@media(max-width:850px){.shell{width:min(100% - 30px,720px)}.mission{grid-template-columns:1fr 1fr}.missionCard:nth-child(2){border-right:0}.missionCard:nth-child(-n+2){border-bottom:1px solid #1e3442}}
+@media(max-width:560px){.shell{width:calc(100% - 22px)}.mission{grid-template-columns:1fr}.missionCard{border-right:0;border-bottom:1px solid #1e3442}.missionAction{padding:10px 12px}.top{padding-bottom:12px}.topnote{display:none}.chartbox{height:150px}}
 </style>
 </head>
 <body><main class="shell">
