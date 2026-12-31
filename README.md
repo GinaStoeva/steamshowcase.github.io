@@ -81,3 +81,12 @@ Use fictional profiles for the showcase. Do not collect visitors' or classmates'
 - **Mathematics:** percentages, denominators, time constants, differential equations, and quantitative waveform outputs.
 
 Present the project as a **biomedical research investigation supported by an interactive computational laboratory**, not as a medical diagnostic application.
+
+
+## Understanding the cardiovascular model
+
+**Peripheral resistance** is the opposition blood encounters as it flows through smaller arteries and arterioles. Constricted or narrower vessels generally create more resistance. A hose analogy can help: a narrower opening makes it harder for water to pass. In the model, higher resistance makes it harder for the same simulated inflow to leave the arterial compartment, so pressure builds higher.
+
+**Arterial compliance** describes how easily artery walls stretch as blood enters. More compliant arteries expand more for a given pressure change; less compliant (stiffer) arteries expand less, so the same added volume can cause a larger pressure change. Compliance is not the same as resistance: resistance concerns flow, while compliance concerns stretch and storage.
+
+The educational model uses the simplified relationship C × dP/dt = Q_in(t) − P/R. Here, C is compliance, P is model pressure, t is time, Q_in(t) is simulated incoming flow, and R is peripheral resistance. The equation says that pressure changes according to the balance between incoming flow and flow leaving the model. The R × C time constant describes the model's pressure-decay behavior between inflow pulses. All outputs use normalized arbitrary units and are not clinical measurements or predictions.
