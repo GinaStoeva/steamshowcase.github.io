@@ -1,36 +1,34 @@
 # Pulse & Pressure — D128 STEAM Showcase
 
-An interactive cardiovascular education project combining biology, physics, programming, and live data visualization.
+An interactive cardiovascular education dashboard combining biology, physiology, programming, and multi-client data visualization.
 
 ## Features
-- Record systolic pressure, diastolic pressure, and pulse rate.
-- Explore a stylized, semi-transparent anatomical figure with a rib-cage outline, heart, major arteries, and veins.
-- Animate blood-flow paths and the heartbeat; adjust the animation speed or pause it.
-- Select the heart, aorta, vena cava, or vessels to read short explanations.
-- Compare the latest client reading with low-BP reference boundaries (90/60 mm Hg) and the Stage 2 hypertension threshold (140/90 mm Hg) in one live grouped bar chart.
-- Track the client's systolic and diastolic readings in a separate live trend chart.
-- Review session history, load fictional sample readings, and export readings as CSV.
-- No names or identifying details are requested. Readings remain in browser memory and clear when the page is refreshed.
+- Create anonymous client profiles (age, height, and weight) and record repeated systolic, diastolic, and pulse measurements.
+- Display a stylized semi-transparent anatomical illustration with a rib-cage structure, heart, and branching artery/vein network.
+- Animate the heart and vessel flow using the active client's entered pulse rate.
+- Show a beat-synchronized illustrative pulse waveform. This is generated animation, not an ECG or a physical sensor measurement.
+- Compare the latest systolic, diastolic, and pulse values across anonymous client profiles.
+- View separate systolic and diastolic history charts for all clients.
+- Download each chart as a PNG image.
+- Review the multi-client reading log and use fictional sample clients for demonstrations.
+- All data remain in JavaScript memory in the open page. Refreshing clears the profiles and readings; nothing is uploaded to a server.
 
 ## Run locally
 Open `index.html` in a modern browser with an internet connection. Chart.js is loaded from jsDelivr.
 
 ## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then save.
-4. Use the website address shown in the Pages settings after deployment completes.
+Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. Use the website URL shown in Pages settings after deployment completes.
 
-## Scientific and safety notes
-- Low blood pressure is commonly described as below 90 systolic or below 60 diastolic mm Hg.
-- The elevated and hypertension category framework shown follows the American Heart Association guidance for ages 13 and older. Children under 13 need pediatric interpretation based on age, sex, and height.
-- The graph shows 90/60 as the low-BP reference boundary and 140/90 as the Stage 2 hypertension comparison threshold. These are comparison values, not goals or diagnoses.
-- A single entry cannot diagnose hypertension or hypotension. Clinical interpretation uses repeated, properly taken readings and a person's overall context.
-- Low blood pressure is not always harmful; symptoms and personal history matter.
-- The pulse slider changes the animation only; no sensor is connected. The anatomical figure is an educational schematic, not a complete anatomical map.
-- Do not enter names or other identifying information. The prototype stores readings only in page memory; refreshing clears them.
+## Privacy and health interpretation
+- Use fictional client records for public demonstrations. Do not collect classmates' or visitors' personal health information. Real participant data should only be used in an approved setting with informed consent and appropriate adult/school oversight.
+- Use anonymous client labels; do not enter names or identifying details.
+- Age, height, and weight appear as profile context. The app does not calculate BMI, score body measurements, or compare clients' height/weight.
+- The blood-pressure category guide uses the AHA framework for ages 13 and older. The app accepts profiles from age 13 upward. Younger children need pediatric interpretation based on age, sex, and height percentiles and are not categorized by this prototype.
+- Low blood pressure is commonly described as below 90 systolic or below 60 diastolic mm Hg. The charts show these as educational reference boundaries, not diagnoses.
+- A single reading does not diagnose hypertension. Clinical interpretation uses repeated, properly taken measurements and a person's overall context.
+- The simulated pulse trace and moving vessel animation are not ECG signals, medical measurements, or diagnostic tools.
 
 ## References
 - American Heart Association, [Understanding Blood Pressure Readings](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
 - American Heart Association, [Low Blood Pressure](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low)
-- American Academy of Pediatrics, [Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents](https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and-Management-of-High-Blood-Pressure-in-Children-and-Adolescents)
+- American Academy of Pediatrics, [Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents](https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and)
