@@ -49,6 +49,55 @@ details.protocol ul{margin:0;padding:0 18px 12px 30px}
 .tourProgress{height:4px;border-radius:9px;background:#29485d;margin:18px 0;overflow:hidden}.tourProgress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,#61c9d8,#9be5e7);transition:width .2s}
 .tourButtons{display:flex;justify-content:space-between;gap:8px}.tourClose{border:0;background:transparent;color:#9bb5c4;font-size:18px;cursor:pointer}
 .downloadAll{background:#193d53;border:1px solid #44677d;color:#d9edf4;border-radius:8px;padding:8px 10px;font-size:9px;font-weight:850;cursor:pointer}
+
+.globalSection{margin-top:16px;padding:18px}
+.globalTop{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin-bottom:13px}
+.globalGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.globalMetric{padding:14px 15px;position:relative;overflow:hidden;min-width:0}
+.globalMetric:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-35px;background:#5cc8d51a;filter:blur(3px)}
+.globalMetric small{display:block;color:#9eb5c5;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.globalMetric strong{display:block;font-size:clamp(22px,3vw,31px);letter-spacing:-.04em;margin:7px 0 3px;font-variant-numeric:tabular-nums}
+.globalMetric span{display:block;color:#a9bdca;font-size:9px;line-height:1.5;position:relative;z-index:1}
+.globalMetric .source{margin-top:7px;font-size:8px;color:#7ed9e5}
+.globalViz{display:grid;grid-template-columns:1.1fr .9fr;gap:11px;margin-top:11px}
+.globalChartCard,.globalInsight{padding:15px;min-width:0}
+.globalChartBox{height:205px;position:relative}
+.globalInsight h3{font-size:13px;margin:0 0 9px}
+.awarenessRow{margin:11px 0}
+.awarenessRowHead{display:flex;justify-content:space-between;gap:10px;font-size:9px;color:#bfd0dc;margin-bottom:5px}
+.barTrack{height:9px;border-radius:10px;background:#071927;overflow:hidden;border:1px solid #2c4b60}
+.barFill{height:100%;border-radius:10px;background:linear-gradient(90deg,#5ba9ff,#72d9ad)}
+.sourceNote{font-size:8px;color:#819aac;line-height:1.6;margin-top:9px}
+.benefits{margin-top:16px;padding:18px}
+.benefitGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.benefit{padding:13px;border-radius:12px;background:#102b3e;border:1px solid #2b4a60}
+.benefitIcon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;background:#61cfe21a;color:var(--cyan);font-size:15px;margin-bottom:9px}
+.benefit h3{font-size:11px;margin:0 0 5px}.benefit p{font-size:9px;color:#a8bdc9;line-height:1.55;margin:0}
+.benefitFooter{margin-top:11px;padding:10px 12px;border-left:2px solid var(--green);background:#153a3544;color:#b7cbd5;font-size:9px;line-height:1.55}
+.wellness{margin-top:16px;padding:18px}
+.wellnessIntro{max-width:820px;color:#aabfcb;font-size:10px;line-height:1.65;margin-top:6px}
+.quizGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.quizQuestion{display:block;padding:12px;border:1px solid #2d4c61;border-radius:11px;background:#0d2538;min-width:0}
+.quizQuestion span{display:block;font-size:10px;font-weight:850;color:#e0ecf2;margin-bottom:7px}
+.quizQuestion small{display:block;font-size:8px;color:#8da6b7;margin:-2px 0 7px;line-height:1.45}
+.quizQuestion select{width:100%;background:#071927;border:1px solid #385a70;border-radius:8px;color:#eef6fb;padding:9px;font-size:10px}
+.quizQuestion select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.quizActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.quizHint{font-size:8px;color:#849daf;line-height:1.5}
+.guidanceResult{margin-top:14px;padding:15px;border-radius:13px;border:1px solid #3f6277;background:linear-gradient(130deg,#123047,#0b2031)}
+.guidanceResult[hidden]{display:none}
+.guidanceResult h3{font-size:14px;margin:0 0 5px}
+.guidanceResult p{font-size:9px;line-height:1.6;color:#b8cbd6;margin:5px 0}
+.guidanceResult ul{margin:8px 0 0;padding-left:18px;color:#d0e0e8}
+.guidanceResult li{font-size:9px;line-height:1.65;margin:4px 0}
+.guidanceBadge{display:inline-block;padding:4px 8px;border-radius:18px;font-size:8px;font-weight:900;letter-spacing:.08em;background:#68d9ac20;color:#8ce5bb;margin-bottom:8px}
+.guidanceResult[data-tone=warning]{border-color:#c8994e88}.guidanceResult[data-tone=alert]{border-color:#c85d7188}
+.guidanceResult[data-tone=warning] .guidanceBadge{background:#ffbb6920;color:#ffd08c}
+.guidanceResult[data-tone=alert] .guidanceBadge{background:#ff728320;color:#ff9aa6}
+@media(max-width:1020px){.globalGrid{grid-template-columns:repeat(2,1fr)}.benefitGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.globalTop{grid-template-columns:1fr}.globalGrid{grid-template-columns:1fr 1fr}.globalViz{grid-template-columns:1fr}.benefitGrid,.quizGrid{grid-template-columns:1fr}.globalSection,.benefits,.wellness{padding:14px}.globalChartBox{height:190px}}
+@media(max-width:420px){.globalGrid{grid-template-columns:1fr}}
+
 @media(max-width:1020px){.mission{grid-template-columns:1fr 1fr}.missionAction{grid-column:1/-1}.methodgrid{grid-template-columns:1fr 1fr}.methodCard:first-child{grid-column:1/-1}.statsStrip{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:640px){.mission{grid-template-columns:1fr}.missionAction{grid-column:auto}.methodgrid{grid-template-columns:1fr}.methodCard:first-child{grid-column:auto}.statsStrip{grid-template-columns:repeat(2,1fr)}.tourCard{padding:19px}}
 
@@ -134,7 +183,53 @@ details.protocol ul{margin:0;padding:0 18px 12px 30px}
  </article>
 </section>
 <section class="references"><div class="ref low"><b>LOW-BP REFERENCE · 13+</b><strong>Below 90 / 60</strong><small>Commonly described as low when systolic is below 90 or diastolic is below 60 mm Hg.</small></div><div class="ref normal"><b>NORMAL REFERENCE · 13+</b><strong>Below 120 / 80</strong><small>Both values are below these thresholds and neither is in the low reference range.</small></div><div class="ref high"><b>STAGE 2 HYPERTENSION · 13+</b><strong>140 / 90 or higher</strong><small>Systolic 140 or higher, or diastolic 90 or higher. A comparison boundary, not a target.</small></div></section>
-<p class="note"><b>Privacy and safety:</b> Educational demonstration only — not a medical device or diagnostic tool. Use fictional demonstration profiles at a public showcase. Do not collect classmates' or visitors' personal health information. If real participant data is ever used in an approved setting, obtain informed consent and appropriate adult/school oversight. Use anonymous labels only. Profiles and readings stay in JavaScript memory on this page and are cleared when refreshed; they are not uploaded to a server. Height and weight are contextual profile fields only; this project does not calculate BMI or compare body measurements. The BP categories shown are for ages 13 and older. Children under 13 require pediatric interpretation using age, sex, and height percentiles; this prototype does not categorize them. The pulse waveform and vascular animation are simulations, not sensor measurements, ECGs, or diagnostic signals. A single reading cannot diagnose hypertension. References: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" target="_blank" rel="noopener">American Heart Association · BP categories</a> · <a href="https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and" target="_blank" rel="noopener">AAP · Pediatric BP interpretation</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low" target="_blank" rel="noopener">AHA · Low blood pressure</a>.</p>
+<section class="panel globalSection" aria-labelledby="globalTitle">
+ <div class="globalTop"><div class="head"><div><div class="methodKicker">GLOBAL HEALTH INTELLIGENCE · 2024 / 2021–2023</div><h2 id="globalTitle">Hypertension: the global picture vs. the United States</h2><p>Two large datasets reveal how common high blood pressure is—and how often it goes unnoticed.</p></div></div><span class="live"><i class="dot"></i> SOURCED POPULATION DATA</span></div>
+ <div class="globalGrid">
+  <article class="panel globalMetric"><small>Worldwide · WHO</small><strong>1.4B</strong><span>Adults aged 30–79 estimated to have hypertension in 2024.</span><span class="source">WHO · 2024 estimate</span></article>
+  <article class="panel globalMetric"><small>Global prevalence · WHO</small><strong>33%</strong><span>Of adults aged 30–79 worldwide had hypertension in 2024.</span><span class="source">WHO · 2024 estimate</span></article>
+  <article class="panel globalMetric"><small>United States · CDC</small><strong>47.7%</strong><span>Of U.S. adults aged 18+ had hypertension in Aug 2021–Aug 2023.</span><span class="source">CDC/NCHS · NHANES</span></article>
+  <article class="panel globalMetric"><small>Unaware worldwide · WHO</small><strong>44%</strong><span>About 600 million people who have hypertension do not know they have it.</span><span class="source">44% of people with hypertension—not all adults</span></article>
+ </div>
+ <div class="globalViz">
+  <article class="panel globalChartCard"><div class="charthead"><div><h2>Who is unaware of their hypertension?</h2><p>Share of people who already have hypertension who were unaware of it.</p></div><span class="live">PERCENT</span></div><div class="chartlegend"><span><i style="background:#72d9ad"></i>Unaware of condition</span></div><div class="globalChartBox"><canvas id="awarenessChart" aria-label="Bar chart comparing the percentage of people with hypertension who were unaware globally and in the United States"></canvas></div><div class="chartactions"><button class="download" data-download="awarenessChart" data-name="global-us-awareness-gap">Download PNG</button></div><div class="sourceNote">Global: 44% (WHO, 2024; 600 million people). U.S.: approximately 40.8%, calculated as 100% minus the 59.2% aware in CDC data from Aug 2021–Aug 2023. Different years, age groups and methods mean this is context—not a direct ranking.</div></article>
+  <article class="panel globalInsight"><h3>The U.S. awareness gap</h3>
+   <div class="awarenessRow"><div class="awarenessRowHead"><span>Diagnosed / aware</span><b>59.2%</b></div><div class="barTrack"><div class="barFill" style="width:59.2%"></div></div></div>
+   <div class="awarenessRow"><div class="awarenessRowHead"><span>Unaware · calculated</span><b>40.8%</b></div><div class="barTrack"><div class="barFill" style="width:40.8%;background:linear-gradient(90deg,#ffbd6e,#ff7e84)"></div></div></div>
+   <div class="awarenessRow"><div class="awarenessRowHead"><span>Hypertension controlled</span><b>20.7%</b></div><div class="barTrack"><div class="barFill" style="width:20.7%;background:linear-gradient(90deg,#70d8ad,#66b9d9)"></div></div></div>
+   <p class="sourceNote">Among U.S. adults with hypertension, CDC/NCHS found 59.2% were aware, 51.2% reported medication treatment and 20.7% had controlled blood pressure in Aug 2021–Aug 2023. The 40.8% unaware value is derived from the awareness figure.</p>
+  </article>
+ </div>
+ <p class="sourceNote">Definitions differ: the WHO global estimate covers ages 30–79 and its 2025 fact sheet defines hypertension as 140/90 mm Hg or higher; CDC's U.S. survey covers adults 18+ and defines it as 130/80 mm Hg or higher or taking medication. These prevalence percentages are not directly comparable. <a href="https://www.who.int/news-room/fact-sheets/detail/hypertension" target="_blank" rel="noopener">WHO hypertension fact sheet</a> · <a href="https://www.cdc.gov/nchs/products/databriefs/db511.htm" target="_blank" rel="noopener">CDC/NCHS Data Brief 511</a>.</p>
+</section>
+<section class="panel benefits" aria-labelledby="benefitsTitle">
+ <div class="head"><div><div class="methodKicker">WHY HEALTHY BLOOD PRESSURE MATTERS</div><h2 id="benefitsTitle">What healthy blood pressure helps protect</h2><p>Blood pressure is more than a number—it is one part of protecting organs and blood vessels over time.</p></div></div>
+ <div class="benefitGrid">
+  <article class="benefit"><div class="benefitIcon">♥</div><h3>Heart &amp; blood vessels</h3><p>Keeping pressure in a healthy range helps reduce long-term strain on the heart and arteries and lowers risk of heart disease, heart attack and heart failure.</p></article>
+  <article class="benefit"><div class="benefitIcon">◈</div><h3>Brain &amp; stroke prevention</h3><p>Managing blood pressure helps lower stroke risk and supports long-term brain and cognitive health.</p></article>
+  <article class="benefit"><div class="benefitIcon">⌁</div><h3>Kidney protection</h3><p>Healthy pressure helps protect the tiny blood vessels in the kidneys and lowers the risk of chronic kidney damage.</p></article>
+  <article class="benefit"><div class="benefitIcon">✧</div><h3>Long-term health</h3><p>Knowing your numbers, getting regular checkups and addressing concerns early can help protect health through adulthood.</p></article>
+ </div>
+ <div class="benefitFooter">The goal is not to chase a perfect number. It is to understand blood pressure, notice patterns, and work with qualified health professionals when readings need follow-up.</div>
+ <p class="sourceNote">Evidence summary: CDC explains that managing blood pressure can lower risk of heart disease, heart attack, heart failure, stroke, cognitive decline and kidney disease. <a href="https://www.cdc.gov/high-blood-pressure/about/" target="_blank" rel="noopener">CDC · About high blood pressure</a>.</p>
+</section>
+<p class="note"><b>Privacy and safety:</b> Educational demonstration only — not a medical device or diagnostic tool. Use fictional demonstration profiles at a public showcase. Do not collect classmates' or visitors' personal health information. If real participant data is ever used in an approved setting, obtain informed consent and appropriate adult/school oversight. Use anonymous labels only. Profiles and readings stay in JavaScript memory on this page and are cleared when refreshed; they are not uploaded to a server. Height and weight are contextual profile fields only; this project does not calculate BMI or compare body measurements. The BP categories shown are for ages 13 and older. Children under 13 require pediatric interpretation using age, sex, and height percentiles; this prototype does not categorize them. The pulse waveform and vascular animation are simulations, not sensor measurements, ECGs, or diagnostic signals. The WHO's 44% figure refers to people who already have hypertension worldwide who are unaware of it—not 44% of all adults. WHO and CDC snapshots use different age ranges, time periods and definitions, so prevalence percentages are not perfectly comparable. A single reading cannot diagnose hypertension. References: <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings" target="_blank" rel="noopener">American Heart Association · BP categories</a> · <a href="https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and" target="_blank" rel="noopener">AAP · Pediatric BP interpretation</a> · <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC · Sleep guidance</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low" target="_blank" rel="noopener">AHA · Low blood pressure</a>.</p>
+<section class="panel wellness" aria-labelledby="wellnessTitle">
+ <div class="head"><div><div class="methodKicker">INTERACTIVE WELLNESS REFLECTION · FINAL STEP</div><h2 id="wellnessTitle">Your blood-pressure knowledge &amp; habits check-in</h2><p>Choose the answers that best describe a typical week. Then generate a short educational action guide.</p></div><span class="live">MULTIPLE CHOICE</span></div>
+ <p class="wellnessIntro">This is not a medical screening, diagnosis, or risk score. It combines everyday habit reflections with the active client's latest recorded blood-pressure entry, if one is available. You can skip any question. Use fictional profiles during the showcase.</p>
+ <form id="wellnessForm">
+  <div class="quizGrid">
+   <label class="quizQuestion"><span>1 · Movement</span><small>How often do you include movement you enjoy, such as walking, cycling, dancing or a sport?</small><select id="qMovement" required><option value="">Choose one…</option><option value="often">Most days</option><option value="sometimes">Some days</option><option value="rarely">Not much lately</option></select></label>
+   <label class="quizQuestion"><span>2 · Balanced food patterns</span><small>How often do meals include foods such as fruits, vegetables, beans or whole grains?</small><select id="qFood" required><option value="">Choose one…</option><option value="often">Often</option><option value="sometimes">Sometimes</option><option value="rarely">Not often</option></select></label>
+   <label class="quizQuestion"><span>3 · Sodium awareness</span><small>How often do you check or notice sodium on packaged-food labels when that information is available?</small><select id="qSodium" required><option value="">Choose one…</option><option value="often">Often / I usually notice</option><option value="sometimes">Sometimes</option><option value="rarely">Rarely / I'm not sure</option></select></label>
+   <label class="quizQuestion"><span>4 · Sleep routine</span><small>How consistent is your sleep schedule, and do you usually get enough sleep for your age?</small><select id="qSleep" required><option value="">Choose one…</option><option value="often">Usually consistent</option><option value="sometimes">It varies</option><option value="rarely">Often not enough sleep</option></select></label>
+   <label class="quizQuestion"><span>5 · Stress reset</span><small>Do you have a healthy way to pause, recharge or talk with someone supportive when stressed?</small><select id="qStress" required><option value="">Choose one…</option><option value="often">Yes, regularly</option><option value="sometimes">Sometimes</option><option value="rarely">Not yet / could use ideas</option></select></label>
+   <label class="quizQuestion"><span>6 · Knowing your numbers</span><small>Have you had a blood-pressure measurement taken recently with a correctly sized cuff and good technique?</small><select id="qMeasure" required><option value="">Choose one…</option><option value="often">Yes, at a recent checkup</option><option value="sometimes">I have a reading, but I'm unsure about technique</option><option value="rarely">Not recently / I don't know my numbers</option></select></label>
+  </div>
+  <div class="quizActions"><button class="btn primary" type="submit">Generate my educational guide →</button><button class="btn quiet" type="reset" id="resetWellness">Reset answers</button><span class="quizHint">Your answers are used only in this page session and are not uploaded.</span></div>
+ </form>
+ <div class="guidanceResult" id="guidanceResult" data-tone="normal" hidden aria-live="polite"><span class="guidanceBadge" id="guidanceBadge">EDUCATIONAL SUMMARY</span><h3 id="guidanceTitle">Your next-step guide</h3><p id="guidanceBp"></p><p id="guidanceIntro"></p><ul id="guidanceList"></ul><p id="guidanceFooter"></p></div>
+</section>
 </main>
 <div class="tourBackdrop" id="tourBackdrop" role="presentation"><section class="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
  <div class="tourTop"><span id="tourStep">SHOWCASE TOUR · 1 OF 5</span><button type="button" class="tourClose" id="tourClose" aria-label="Close tour">×</button></div>
@@ -160,6 +255,7 @@ const pulseCompare=makeChart("pulseCompare","bar",[],[],{axis:"Pulse · BPM",opt
 const pulsePressureCompare=makeChart("pulsePressureCompare","bar",[],[],{axis:"Pulse pressure · mm Hg",options:{scales:{y:{beginAtZero:true,max:100,grid:{color:"#b4d2e116"},ticks:{color:"#91a8b9",font:{size:8}}}}}});
 const categoryColors=["#68adff","#72d9ad","#ffcf72","#ff9a69","#ff7283"];
 const categoryChart=new Chart($("categoryChart").getContext("2d"),{type:"doughnut",data:{labels:["Low reference","Normal","Elevated","Stage 1 range","Stage 2 range"],datasets:[{data:[0,0,0,0,0],backgroundColor:categoryColors,borderColor:"#10283c",borderWidth:3,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:"64%",plugins:{legend:{position:"bottom",labels:{color:"#adc1cf",boxWidth:8,boxHeight:8,padding:10,font:{size:8}}},tooltip:{backgroundColor:"#071827",borderColor:"#426078",borderWidth:1,titleColor:"#eef6fb",bodyColor:"#c5d8e3"}}}});
+const awarenessChart=new Chart($("awarenessChart").getContext("2d"),{type:"bar",data:{labels:["Worldwide · WHO 2024","United States · CDC 2021–23"],datasets:[{label:"Share unaware among people with hypertension",data:[44,40.8],backgroundColor:["#72d9ad","#ffbb69"],borderColor:["#a7f0d1","#ffd49b"],borderWidth:1,borderRadius:7,maxBarThickness:54}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:"#071827",borderColor:"#426078",borderWidth:1,titleColor:"#eef6fb",bodyColor:"#c5d8e3",callbacks:{label:c=>c.raw.toFixed(1)+"% of people with hypertension were unaware"}}},scales:{x:{grid:{display:false},ticks:{color:"#a5bac8",font:{size:9}}},y:{beginAtZero:true,max:100,grid:{color:"#b4d2e116"},ticks:{color:"#91a8b9",font:{size:8},callback:v=>v+"%"},title:{display:true,text:"Percent of people with hypertension",color:"#9cb1c1",font:{size:8}}}}}});
 function refreshCharts(){
  const shown=clients.filter(c=>c.readings.length),labels=shown.map(c=>c.label),latestVals=shown.map(latest);
  const colors=shown.map((c,i)=>palette[i%palette.length]);
@@ -195,7 +291,67 @@ $("removeClient").addEventListener("click",()=>{if(!activeId){$("message").textC
 $("readingForm").addEventListener("submit",e=>{e.preventDefault();const c=current(),s=Number($("sys").value),d=Number($("dia").value),p=Number($("pulse").value),m=$("message");if(!c){m.textContent="Create or select a client profile first.";return}if(!Number.isInteger(s)||s<50||s>260||!Number.isInteger(d)||d<30||d>160||!Number.isInteger(p)||p<30||p>220){m.textContent="Enter whole numbers: systolic 50–260, diastolic 30–160, pulse 30–220.";return}if(s<=d){m.textContent="Check the values: systolic should be greater than diastolic.";return}c.readings.push({s,d,p,time:Date.now()});if(c.readings.length>40)c.readings.shift();updateActive();refreshCharts();renderHistory();m.style.color="#83e2ba";m.textContent="Reading added to "+c.label+". All relevant charts are updated.";$("sys").value="";$("dia").value=""});
 $("samples").addEventListener("click",()=>{clients.length=0;clientSequence=0;const samples=[{age:28,height:172,weight:68,bp:[[116,74,68],[119,76,71],[121,77,73]]},{age:35,height:165,weight:62,bp:[[128,82,75],[132,84,77],[130,81,74]]},{age:42,height:180,weight:83,bp:[[142,92,86],[138,89,82],[144,94,88]]}];samples.forEach((x,i)=>{const c={id:"c"+(++clientSequence),label:"Client "+String(clientSequence).padStart(2,"0"),age:x.age,height:x.height,weight:x.weight,readings:[]};x.bp.forEach((v,j)=>c.readings.push({s:v[0],d:v[1],p:v[2],time:Date.now()-(samples.length-i)*3600000-(x.bp.length-j)*60000}));clients.push(c)});activeId=clients[0].id;fullRefresh();$("message").style.color="#83e2ba";$("message").textContent="Three fictional demonstration profiles loaded."});
 $("speed").addEventListener("input",e=>setPulse(e.target.value));$("pause").addEventListener("click",()=>{const paused=$("anatomySvg").classList.toggle("paused");wavePaused=paused;if(paused)wavePauseAt=performance.now()-wavePausedTotal;else wavePausedTotal+=performance.now()-wavePauseAt;$("pause").textContent=paused?"Resume flow":"Pause flow";$("pause").setAttribute("aria-pressed",String(paused))});
-document.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.download;let data;if(id==="waveCanvas")data=$(id).toDataURL("image/png");else{const chart=({sysCompare,diaCompare,sysTrend,diaTrend,pulseCompare,pulsePressureCompare,categoryChart})[id];data=chart.toBase64Image("image/png",1)}const a=document.createElement("a");a.href=data;a.download=b.dataset.name+".png";document.body.appendChild(a);a.click();a.remove()}));
+document.querySelectorAll("[data-download]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.download;let data;if(id==="waveCanvas")data=$(id).toDataURL("image/png");else{const chart=({sysCompare,diaCompare,sysTrend,diaTrend,pulseCompare,pulsePressureCompare,categoryChart,awarenessChart})[id];data=chart.toBase64Image("image/png",1)}const a=document.createElement("a");a.href=data;a.download=b.dataset.name+".png";document.body.appendChild(a);a.click();a.remove()}));
+
+
+function addRecommendation(text){
+ const li=document.createElement("li");
+ li.textContent=text;
+ $("guidanceList").appendChild(li);
+}
+$("wellnessForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ if(!form.checkValidity()){form.reportValidity();return}
+ const result=$("guidanceResult");
+ $("guidanceList").innerHTML="";
+ const c=current(),r=latest(c);
+ let tone="normal",badge="EDUCATIONAL WELLNESS GUIDE";
+ let bpSummary="No active blood-pressure entry is selected. The habit reflections below can still be useful, but a blood-pressure result requires a properly taken measurement.";
+ let bpFollow="At a routine checkup, ask a qualified healthcare professional to measure blood pressure with an appropriate cuff. This tool cannot estimate blood pressure from lifestyle answers.";
+ if(c&&r){
+  const category=classify(c.age,r.s,r.d);
+  tone=category.tone;
+  bpSummary="Latest recorded entry for "+c.label+": "+r.s+"/"+r.d+" mm Hg. Educational reference: "+category.name+".";
+  if(category.name==="Low blood-pressure range"){
+   badge="LOW REFERENCE · FOLLOW-UP CONTEXT";
+   bpFollow="This entry is below the commonly used 90/60 mm Hg low-reference boundary. A single reading does not diagnose a condition; low readings can be normal for some people. If a low reading repeats or the person feels unwell, tell a trusted adult and discuss it with a healthcare professional. Do not try to self-treat or change any prescribed medicine.";
+  }else if(category.name.includes("Stage 1")||category.name.includes("Stage 2")||category.name==="Elevated range"){
+   badge="ABOVE NORMAL REFERENCE · FOLLOW-UP CONTEXT";
+   bpFollow="This entry is above the normal reference range. One reading cannot diagnose hypertension. Ask a trusted adult or healthcare professional about repeating it with a correctly sized cuff and good technique, and about whether follow-up is needed. Do not change or start medication based on this tool.";
+  }else{
+   badge="WITHIN THE NORMAL REFERENCE · ONE READING";
+   bpFollow="This single entry falls within the app's normal reference category for ages 13 and older. It cannot show what blood pressure is like over time; continue routine preventive checkups and use proper measurement technique.";
+  }
+ }
+ const recommendations=[];
+ if($("qMovement").value==="rarely")recommendations.push("Movement: look for enjoyable, accessible activities—such as walking, cycling, dancing or a sport—and build them into the week in a way that feels safe and realistic.");
+ else if($("qMovement").value==="sometimes")recommendations.push("Movement: keep building a routine with activities you enjoy. Regular physical activity is one habit that supports cardiovascular health.");
+ if($("qFood").value==="rarely")recommendations.push("Balanced meals: when available, add a fruit, vegetable, bean or whole-grain option to meals. Focus on variety and nourishment rather than restrictive rules.");
+ else if($("qFood").value==="sometimes")recommendations.push("Balanced meals: try including a variety of fruits, vegetables, beans and whole grains across the week.");
+ if($("qSodium").value==="rarely")recommendations.push("Sodium awareness: when choosing packaged foods, compare sodium information on labels and choose a lower-sodium option when practical. Avoid extreme food restrictions.");
+ else if($("qSodium").value==="sometimes")recommendations.push("Sodium awareness: keep noticing sodium information on packaged-food labels; small, realistic swaps can support a heart-healthy eating pattern.");
+ if($("qSleep").value==="rarely")recommendations.push(c&&c.age>=13&&c.age<=17?"Sleep: teens ages 13–17 are generally recommended 8–10 hours per night. A consistent sleep and wake schedule may help.":"Sleep: a consistent sleep and wake schedule and a relaxing wind-down routine can support health.");
+ else if($("qSleep").value==="sometimes")recommendations.push("Sleep: a steadier sleep and wake schedule may help make rest more consistent.");
+ if($("qStress").value==="rarely")recommendations.push("Stress reset: consider a calming routine that works for you, such as a quiet break, slow breathing, time outdoors, or talking with someone supportive.");
+ else if($("qStress").value==="sometimes")recommendations.push("Stress reset: keep practicing healthy ways to pause and recharge, and reach out to supportive people when needed.");
+ if($("qMeasure").value==="rarely")recommendations.push("Knowing your numbers: ask about a blood-pressure check at a routine health visit. The correct cuff size and measurement technique matter.");
+ else if($("qMeasure").value==="sometimes")recommendations.push("Measurement technique: next time, ask a healthcare professional to confirm that the cuff size and technique are right. A quiet rest before measuring helps improve accuracy.");
+ if(!recommendations.length)recommendations.push("Keep supporting your health with enjoyable movement, varied balanced meals, consistent sleep, stress-recovery habits and routine preventive checkups.");
+ $("guidanceBadge").textContent=badge;
+ $("guidanceTitle").textContent=c&&r?"Your educational next-step guide · "+c.label:"Your educational next-step guide";
+ $("guidanceBp").textContent=bpSummary;
+ $("guidanceIntro").textContent=bpFollow;
+ recommendations.forEach(addRecommendation);
+ $("guidanceFooter").textContent="This reflection is not a diagnosis or a treatment plan. Blood-pressure patterns need repeated, properly taken readings and professional interpretation. If the person is under 18, involve a parent, guardian or trusted adult in follow-up. For severe or sudden symptoms, seek urgent medical care.";
+ result.dataset.tone=tone;
+ result.hidden=false;
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("wellnessForm").addEventListener("reset",()=>{
+ $("guidanceResult").hidden=true;
+ $("guidanceList").innerHTML="";
+});
 
 const tourSteps=[
  {title:"Start with the research question",text:"Pulse & Pressure explores how systolic pressure, diastolic pressure and pulse rate can be represented across fictional profiles. The hypothesis is that the time between pulse-wave peaks shortens as BPM rises."},

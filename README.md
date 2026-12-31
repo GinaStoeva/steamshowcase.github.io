@@ -1,9 +1,9 @@
 # Pulse & Pressure — D128 STEAM Showcase
 
-An interactive cardiovascular learning lab combining biology, physiology, mathematics, programming, and data visualization.
+An interactive cardiovascular learning lab combining biology, physiology, mathematics, programming, epidemiology, and data visualization.
 
 ## Research question
-How do systolic pressure, diastolic pressure, pulse rate, and derived pulse pressure vary across a set of fictional sample profiles—and how does the time between simulated pulse waves change with BPM?
+How do systolic pressure, diastolic pressure, pulse rate, and derived pulse pressure vary across fictional sample profiles—and how does the time between simulated pulse waves change with BPM?
 
 ## Hypothesis
 A faster entered pulse rate shortens the interval between modeled beats (60 divided by BPM). Systolic and diastolic pressure remain distinct measurements, so they are tracked separately and compared with educational reference boundaries.
@@ -16,26 +16,38 @@ A faster entered pulse rate shortens the interval between modeled beats (60 divi
 - Compare each profile's latest systolic, diastolic, and pulse values; inspect separate multi-client history charts.
 - Calculate pulse pressure (systolic minus diastolic) and descriptive means across latest profile values.
 - View a reference-category distribution for the latest entries in the demonstration dataset.
+- Explore WHO global and CDC U.S. hypertension prevalence and awareness statistics, with time periods and denominators labelled.
+- Learn what healthy blood pressure helps protect: the heart and blood vessels, brain, and kidneys.
+- Complete a six-question multiple-choice wellness reflection that combines selected habit answers with the active profile's latest entry, if recorded. It gives general educational next steps—not a diagnosis, risk score, or treatment plan.
 - Download charts as PNG images and export session records as CSV.
 - Use a five-step guided tour, research-method explanation, and measurement-quality checklist.
+
+## Global and U.S. statistics shown
+- WHO estimates that 1.4 billion adults aged 30–79 had hypertension in 2024 (33% of that age group); about 600 million (44% of people with hypertension worldwide) were unaware.
+- CDC/NCHS reported 47.7% hypertension prevalence among U.S. adults aged 18+ during August 2021–August 2023. Among adults with hypertension, 59.2% were aware and 20.7% had controlled blood pressure. The app derives approximately 40.8% unaware as 100% minus 59.2%.
+- These statistics use different age groups, survey methods, periods, and hypertension definitions. They are contextual snapshots, not a strict country ranking. The WHO 44% figure is not 44% of all adults.
 
 ## Method and limitations
 The project uses manual entries and fictional demo profiles. Its animated pulse-wave trace is a mathematical illustration synchronized to BPM; it is not an ECG, a photoplethysmogram, a sensor result, or a medical measurement. The anatomy model is schematic.
 Blood-pressure categories are educational reference comparisons for ages 13 and older, not a diagnosis. The low reference is below 90 systolic or below 60 diastolic mm Hg. Stage 2 hypertension uses 140 systolic or 90 diastolic mm Hg and above. A single entry does not diagnose hypertension; professional interpretation considers repeated, properly taken readings and personal context.
+The wellness questionnaire is a general health-education reflection. It does not calculate disease risk, provide a diagnosis, or prescribe treatment. If a recorded entry is outside the normal reference range, the app encourages proper repeat measurement and discussion with a trusted adult or healthcare professional.
 Age, height, and weight appear only in each anonymous profile and are not used to calculate BMI or rank bodies. Younger children need pediatric interpretation based on age, sex, and height percentiles; this project does not categorize children under 13.
 
 ## Privacy and demonstration
 Use fictional data for a public showcase. Do not collect visitors' or classmates' personal health information. Real data should only be used in an approved setting with informed consent and appropriate adult/school oversight. Data remain in page memory and are cleared when refreshed; nothing is uploaded to a server.
 
 ## Measurement-quality notes
-The American Heart Association recommends using a validated upper-arm monitor with the correct cuff size, resting quietly for at least five minutes, sitting with back supported and feet flat, supporting the bare arm at heart level, avoiding talking during the measurement, and taking two readings one minute apart. Follow the monitor instructions and healthcare professional guidance.
+AHA guidance recommends using a validated upper-arm monitor with the correct cuff size, resting quietly for at least five minutes, sitting with back supported and feet flat, supporting the bare arm at heart level, avoiding talking during the measurement, and taking two readings one minute apart. Follow monitor instructions and healthcare professional guidance.
 
 ## Run and publish
 Open `index.html` in a modern browser with an internet connection. Chart.js is loaded from jsDelivr.
 For GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 
 ## References
+- World Health Organization, [Hypertension fact sheet (25 September 2025; 2024 global estimates)](https://www.who.int/news-room/fact-sheets/detail/hypertension)
+- U.S. Centers for Disease Control and Prevention, [Hypertension Prevalence, Awareness, Treatment, and Control Among Adults Age 18 and Older: United States, August 2021–August 2023](https://www.cdc.gov/nchs/products/databriefs/db511.htm)
+- U.S. Centers for Disease Control and Prevention, [About High Blood Pressure (updated October 2026)](https://www.cdc.gov/high-blood-pressure/about/)
+- U.S. Centers for Disease Control and Prevention, [About Sleep](https://www.cdc.gov/sleep/about/index.html)
 - American Heart Association, [Understanding Blood Pressure Readings](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings)
-- American Heart Association, [Home Blood Pressure Monitoring](https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home)
 - American Heart Association, [Low Blood Pressure](https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/low-blood-pressure-when-blood-pressure-is-too-low)
 - American Academy of Pediatrics, [Clinical Practice Guideline for Screening and Management of High Blood Pressure in Children and Adolescents](https://publications.aap.org/pediatrics/article/140/3/e20171904/38358/Clinical-Practice-Guideline-for-Screening-and)
