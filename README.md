@@ -23,16 +23,10 @@ This is a **secondary-data analysis and computational physiology investigation**
 The project presents these as separate evidence profiles. It does **not** rank countries or claim a direct global-versus-U.S. difference because the sources differ in age range, period, survey design, and operational definitions. WHO's 44% unaware estimate is among people with hypertension, not all adults. WHO's diagnosed-and-treated indicator is not identical to CDC's separate awareness and medication indicators.
 
 ### Investigation 2 — Simplified cardiovascular model
-The interactive model uses a lumped resistance-compliance (Windkessel-style) relationship:
-
-\[
-C\frac{dP}{dt}=Q_{in}(t)-\frac{P(t)}{R}
-\]
-
-Here, P is normalized model pressure, C is arterial compliance, R is peripheral resistance, and Q_in(t) is the repeating simulated inflow pulse.
+The interactive model is a simplified, lumped resistance-compliance demonstration. It represents repeating simulated inflow pulses and pressure-dependent outflow through a resistance-controlled pathway. Arterial compliance represents how easily the modelled arterial compartment expands as blood enters; peripheral resistance represents opposition to outflow. The interface lets visitors vary each parameter independently and observe the resulting normalized pressure waveform.
 
 - **Independent variables:** resistance and compliance multipliers.
-- **Dependent outputs:** normalized pressure waveform, peak normalized pressure, and model time constant (RC).
+- **Dependent outputs:** normalized pressure waveform, peak normalized pressure, and model time constant.
 - **Controlled assumptions:** idealized inflow waveform, fixed heart rate, simulation duration, time step, and model structure.
 - **Expected behavior:** with inflow fixed, greater resistance raises model pressure; compliance changes the rate of pressure response and decay.
 - **Limitations:** normalized arbitrary units; single-compartment approximation; fixed parameters; no autoregulation, branching-vessel network, baroreflex, nonlinear wall mechanics, or patient-specific physiology. This is an educational model, not a validated clinical simulator.
@@ -52,7 +46,7 @@ The interactive physiology model illustrates how resistance and compliance influ
 ## Limitations and future work
 - This is a focused evidence synthesis, not a full systematic review or independent reanalysis of raw NHANES/WHO microdata.
 - Published estimates differ in age range, dates, survey methods, and definitions; apparent percentage differences cannot be attributed to geography alone.
-- The Windkessel-style model is deliberately simplified and does not reproduce the full cardiovascular system.
+- The simplified resistance-compliance model is deliberately simplified and does not reproduce the full cardiovascular system.
 - A future extension could analyze a harmonized public dataset with consistent definitions and age-standardized estimates, if comparable data are available.
 - The project is not a medical device, diagnostic tool, or source of treatment advice.
 
@@ -77,7 +71,7 @@ Use fictional profiles for the showcase. Do not collect visitors' or classmates'
 - **Science:** epidemiological evidence synthesis, cardiovascular physiology, explicit hypotheses, interpretation, and model limitations.
 - **Technology:** interactive data presentation, client-side analysis, charting, data presentation, and exports.
 - **Engineering:** computational model design, parameter testing, interface architecture, validation boundaries, and iterative development.
-- **Mathematics:** percentages, denominators, time constants, differential equations, and quantitative waveform outputs.
+- **Mathematics:** percentages, denominators, model parameters, time constants, and quantitative waveform outputs.
 
 Present the project as a **biomedical research investigation supported by an interactive computational laboratory**, not as a medical diagnostic application.
 
