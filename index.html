@@ -452,6 +452,25 @@ button:focus-visible,summary:focus-visible{outline:2px solid #9ae4e7;outline-off
   .chartbox{height:145px}
   .bpVesselStage svg{max-height:190px}
 }
+
+/* Final whitespace correction: override the original tall anatomy panel. */
+.panel.anatomy{min-height:0!important;height:auto;align-self:start}
+.panel.anatomy .figure{height:clamp(245px,24vw,300px);margin:0;flex:0 0 auto}
+.panel.anatomy .figure svg{height:100%;width:auto;max-width:100%;max-height:100%}
+.hero{align-items:start;row-gap:12px;column-gap:13px}
+.right{align-self:start;gap:9px}
+.panel.record{min-height:0}
+.metrics{margin:9px 0}
+.wavepanel{margin-top:8px}
+.chartgrid{margin-top:9px;gap:9px}
+.history,.categoryEvidence,.methodgrid,.bpExplorer,.wellness{margin-top:11px}
+@media(min-width:761px){
+ .hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ .panel.anatomy .figure{height:285px}
+}
+@media(max-width:760px){
+ .panel.anatomy .figure{height:265px}
+}
 </style>
 </head>
 <body><main class="shell">
