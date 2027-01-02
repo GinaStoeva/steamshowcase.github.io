@@ -394,6 +394,64 @@ button:focus-visible,summary:focus-visible{outline:2px solid #9ae4e7;outline-off
 .studyContribution{margin:14px 0}.sourceNote{line-height:1.6}
 @media(max-width:760px){.shell{padding-left:12px;padding-right:12px}.mission{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.chartgrid{grid-template-columns:1fr}.studyGrid{grid-template-columns:1fr}.categoryEvidenceGrid{grid-template-columns:1fr}.methodgrid{grid-template-columns:1fr}}
 
+
+/* Compact layout pass: consistent spacing and proportionate section heights. */
+.shell{width:min(1320px,calc(100% - 40px));padding-top:18px;padding-bottom:34px}
+.top{margin-bottom:14px;padding-bottom:11px}
+.mission{gap:9px;margin:0 0 12px;padding:0}
+.missionCard{padding:11px 13px}
+.investigation{margin:0 0 13px;padding:14px}
+.investigationHeader{gap:12px}
+.studyGrid{gap:10px;margin-top:10px}
+.studyCard{padding:13px}
+.studyContribution{margin:9px 0;padding:11px 12px}
+.hero{gap:13px}
+.anatomy,.record{padding:14px}
+.anatomy{min-height:0}
+.figure{height:320px;margin-top:2px}
+.right{gap:9px}
+.metrics{gap:8px;margin:10px 0}
+.wavepanel{margin-top:10px;padding:12px}
+.waveCanvas{height:125px;margin-top:6px}
+.chartgrid{gap:9px;margin-top:10px}
+.chartpanel{padding:12px}
+.chartbox{height:155px}
+.trendbox{height:140px}
+.history{margin-top:10px;padding:13px}
+.categoryEvidence,.methodgrid,.bpExplorer,.wellness{margin-top:12px}
+.categoryEvidence{padding:14px}
+.categoryEvidenceTop{padding-bottom:10px}
+.categoryEvidenceGrid{margin-top:0}
+.disciplineCard{padding-top:12px;padding-bottom:11px}
+.disciplineCard p{min-height:0}
+.methodCard{padding:13px}
+.bpExplorer{padding:14px}
+.bpExplorerIntro{margin-bottom:9px}
+.bpTabs{margin:9px 0}
+.bpVesselStage svg{max-height:220px}
+.wellness{padding:14px}
+.quizGrid{gap:8px;margin-top:10px}
+.quizQuestion{padding:10px}
+.references{margin-top:11px;gap:7px}
+.note{margin-top:10px}
+@media(min-width:761px){
+  .hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}
+  .anatomy{min-height:0}
+  .figure{height:330px}
+  .studyGrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .studyMethod{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .studyExplainGrid{grid-template-columns:1fr 1fr}
+  .bpModelGrid{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr)}
+}
+@media(max-width:760px){
+  .shell{width:calc(100% - 22px);padding-top:12px;padding-bottom:24px}
+  .figure{height:285px}
+  .missionCard{padding:10px 11px}
+  .investigation{padding:12px}
+  .studyGrid,.studyMethod,.studyExplainGrid{grid-template-columns:1fr}
+  .chartbox{height:145px}
+  .bpVesselStage svg{max-height:190px}
+}
 </style>
 </head>
 <body><main class="shell">
